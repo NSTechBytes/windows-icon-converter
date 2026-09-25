@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary SEO Meta Tags -->
+    <title>Windows Icon Converter - Free In-Browser ICO Generator</title>
+    <meta name="title" content="Windows Icon Converter - Free In-Browser ICO Generator" />
+    <meta name="description" content="Convert PNG, JPG, SVG, and WEBP images to multi-resolution Windows ICO files directly in your browser. Free, secure, client-side, and developer-ready." />
+    <meta name="keywords" content="windows icon converter, ico converter, png to ico, svg to ico, multi-resolution ico, developer tools, app icon generator" />
+    <meta name="author" content="Windows Icon Converter" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://ais-dev-kx2hzomw7gvzhqnmie6orx-661058197793.asia-east1.run.app" />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/jpeg" sizes="32x32" href="/src/assets/images/app_logo_1790309927944.jpg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/src/assets/images/app_logo_1790309927944.jpg" />
+
+    <!-- OpenGraph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ais-dev-kx2hzomw7gvzhqnmie6orx-661058197793.asia-east1.run.app" />
+    <meta property="og:title" content="Windows Icon Converter - Free In-Browser ICO Generator" />
+    <meta property="og:description" content="Convert PNG, JPG, SVG, and WEBP images to multi-resolution Windows ICO files directly in your browser. Free, secure, client-side, and developer-ready." />
+    <meta property="og:image" content="/src/assets/images/app_logo_1790309927944.jpg" />
+    <meta property="og:site_name" content="Windows Icon Converter" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:url" content="https://ais-dev-kx2hzomw7gvzhqnmie6orx-661058197793.asia-east1.run.app" />
+    <meta name="twitter:title" content="Windows Icon Converter - Free In-Browser ICO Generator" />
+    <meta name="twitter:description" content="Convert PNG, JPG, SVG, and WEBP images to multi-resolution Windows ICO files directly in your browser. Free, secure, client-side, and developer-ready." />
+    <meta name="twitter:image" content="/src/assets/images/app_logo_1790309927944.jpg" />
+
+    <!-- Schema.org JSON-LD Structured Data for WebApplication -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Windows Icon Converter",
+      "url": "https://ais-dev-kx2hzomw7gvzhqnmie6orx-661058197793.asia-east1.run.app",
+      "description": "Professional browser-based Windows Icon (.ico) converter for software developers, designers, and creators.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Windows, Web",
+      "browserRequirements": "Requires HTML5 Canvas and modern browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "Multi-resolution Windows ICO packaging (16x16 to 256x256)",
+        "100% Client-side processing with zero server uploads",
+        "Support for PNG, JPG, JPEG, WEBP, BMP, and SVG formats",
+        "Individual resolution ICO and PNG downloads",
+        "Download All as ZIP package with developer readme",
+        "Alpha transparency detection and background fill options"
+      ]
+    }
+    </script>
+
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <!-- Top Bar (Desktop Toolbar) -->
+    <header class="win-topbar">
+      <div class="topbar-left">
+        <span class="app-icon-glyph" aria-hidden="true">
+          <img src="/src/assets/images/app_logo_1790309927944.jpg" alt="Windows Icon Converter Logo" class="app-logo-img" width="22" height="22" referrerpolicy="no-referrer" />
+        </span>
+        <h1 class="app-title">Icon Converter</h1>
+        <span class="app-version-badge">ICO v1.0</span>
+      </div>
+      <div class="topbar-right">
+        <button id="btnAbout" class="win-toolbar-btn" type="button" aria-haspopup="dialog">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+            <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <text x="8" y="12" font-size="10" font-weight="bold" fill="currentColor" text-anchor="middle">i</text>
+          </svg>
+          About
+        </button>
+        <button id="btnHelp" class="win-toolbar-btn" type="button" aria-haspopup="dialog">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+            <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <text x="8" y="12" font-size="10" font-weight="bold" fill="currentColor" text-anchor="middle">?</text>
+          </svg>
+          Help
+        </button>
+      </div>
+    </header>
+
+    <!-- Breadcrumb / Status subheader line -->
+    <div class="win-breadcrumb-bar">
+      <div class="breadcrumb-path">
+        <span>Tools</span>
+        <span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-current">Icon Converter</span>
+      </div>
+      <div class="breadcrumb-hint">
+        Client-side processing · No image data leaves this browser
+      </div>
+    </div>
+
+    <!-- Main Workspace Application Container -->
+    <main class="app-container">
+      <!-- Notification/Error Banner Area -->
+      <div id="notificationArea" aria-live="polite"></div>
+
+      <!-- Main Two-Column Workspace -->
+      <div class="workspace-grid">
+        <!-- Left Panel: Source Image -->
+        <section class="win-card" aria-labelledby="headingSource">
+          <div class="card-header">
+            <h2 id="headingSource" class="card-title">Source Image</h2>
+          </div>
+
+          <!-- Empty Drop State -->
+          <div id="sourceEmptyState">
+            <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Drop an image here or browse">
+              <div class="drop-zone-icon" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242M12 12v9m0-9-3 3m3-3 3 3"/>
+                </svg>
+              </div>
+              <div id="dropZoneText" class="drop-zone-primary-text">Drop an image here</div>
+              <div class="drop-zone-secondary-text">or click Browse to select a file</div>
+              <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 2px;">
+                <button id="btnBrowse" class="win-btn win-btn-default" type="button">Browse</button>
+                <button id="btnLoadSample" class="win-btn win-btn-default" type="button">Load Sample</button>
+              </div>
+              <div class="supported-formats-text">PNG · JPG · JPEG · WEBP · BMP · SVG</div>
+              <input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.webp,.bmp,.svg,image/*" hidden />
+            </div>
+          </div>
+
+          <!-- Active Selected State -->
+          <div id="sourceActiveState" class="source-active-container">
+            <div id="sourcePreviewContainer" class="source-preview-viewport checkerboard-bg">
+              <img id="sourcePreviewImg" src="" alt="Source preview" />
+            </div>
+
+            <div class="source-action-bar">
+              <button id="btnChangeImage" class="win-btn win-btn-default" type="button">Change Image</button>
+              <button id="btnRemoveImage" class="win-btn win-btn-danger" type="button">Remove</button>
+            </div>
+
+            <!-- Technical Source Details -->
+            <table class="tech-spec-table">
+              <tbody>
+                <tr>
+                  <th>Filename</th>
+                  <td id="srcMetaFilename">-</td>
+                </tr>
+                <tr>
+                  <th>Format</th>
+                  <td id="srcMetaFormat">-</td>
+                </tr>
+                <tr>
+                  <th>Dimensions</th>
+                  <td id="srcMetaDimensions">-</td>
+                </tr>
+                <tr>
+                  <th>Color Depth</th>
+                  <td id="srcMetaColorDepth">-</td>
+                </tr>
+                <tr>
+                  <th>Transparency</th>
+                  <td id="srcMetaTransparency">-</td>
+                </tr>
+                <tr>
+                  <th>File Size</th>
+                  <td id="srcMetaFileSize">-</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Right Panel: Icon Settings -->
+        <section class="win-card" aria-labelledby="headingSettings">
+          <div class="card-header">
+            <h2 id="headingSettings" class="card-title">Icon Settings</h2>
+          </div>
+
+          <!-- Output Format -->
+          <div class="settings-group">
+            <label class="settings-label">Output Format</label>
+            <div class="output-format-badge">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M2 2h8l4 4v8H2V2z" fill="#f0f0f0" stroke="currentColor"/>
+                <path d="M10 2v4h4" fill="none" stroke="currentColor"/>
+              </svg>
+              <span>ICO - Windows Icon</span>
+              <span class="format-desc">(Multi-resolution container)</span>
+            </div>
+          </div>
+
+          <!-- Icon Sizes -->
+          <div class="settings-group">
+            <div class="settings-row" style="margin-bottom: 6px;">
+              <label class="settings-label" style="margin-bottom: 0;">Icon Sizes</label>
+              <div class="sizes-header-actions">
+                <button id="btnPresetStandard" class="link-btn" type="button">Standard Set</button>
+                <span class="breadcrumb-sep">·</span>
+                <button id="btnSelectAllSizes" class="link-btn" type="button">Select All</button>
+                <span class="breadcrumb-sep">·</span>
+                <button id="btnClearSizes" class="link-btn" type="button">Clear</button>
+              </div>
+            </div>
+            <div id="sizesContainer" class="sizes-grid">
+              <!-- Dynamically populated 16x16 through 256x256 -->
+            </div>
+          </div>
+
+          <!-- Scaling Mode -->
+          <div class="settings-group">
+            <label for="selectScaling" class="settings-label">Scaling Mode</label>
+            <select id="selectScaling" class="win-select">
+              <option value="contain" selected>Contain (Fit proportionally, preserve aspect ratio)</option>
+              <option value="cover">Cover (Fill icon canvas, center cropped)</option>
+              <option value="crop">Crop (Center 1:1 square crop)</option>
+            </select>
+          </div>
+
+          <!-- Background -->
+          <div class="settings-group">
+            <label for="selectBackground" class="settings-label">Background</label>
+            <select id="selectBackground" class="win-select">
+              <option value="transparent" selected>Transparent</option>
+              <option value="white">White</option>
+              <option value="custom">Custom Color</option>
+            </select>
+            <div id="customColorWrapper" class="custom-color-row" style="display: none;">
+              <input type="color" id="inputCustomColor" class="win-color-picker" value="#0078D4" />
+              <input type="text" id="inputCustomColorText" class="win-input-text" value="#0078D4" maxlength="7" spellcheck="false" />
+            </div>
+          </div>
+
+          <!-- Image Quality / Smoothing -->
+          <div class="settings-group">
+            <label class="settings-label">Image Quality</label>
+            <label class="toggle-switch-wrapper">
+              <div class="toggle-switch">
+                <input type="checkbox" id="toggleSmoothing" checked />
+                <span class="toggle-slider"></span>
+              </div>
+              <span class="toggle-label-text">Smoothing (High-quality bicubic downsampling)</span>
+            </label>
+          </div>
+
+          <!-- Developer Frame Encoding -->
+          <div class="settings-group" style="margin-bottom: 0;">
+            <label for="selectEncoding" class="settings-label">Frame Encoding</label>
+            <select id="selectEncoding" class="win-select">
+              <option value="png" selected>Standard (PNG frames · Windows Vista / 7 / 8 / 10 / 11)</option>
+              <option value="dib">Legacy Compatible (32-bit DIB / BMP frames)</option>
+            </select>
+          </div>
+        </section>
+      </div>
+
+      <!-- 3. Preview / Output Area -->
+      <section class="preview-section" aria-labelledby="headingPreview">
+        <div class="card-header">
+          <h2 id="headingPreview" class="card-title">Icon Preview</h2>
+          <div class="card-actions" id="previewHeaderActions" style="display: none;">
+            <button id="btnHeaderDownloadZip" class="win-btn win-btn-default" type="button" style="padding: 3px 10px; font-size: 11.5px;">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M2.5 1.5A1.5 1.5 0 0 0 1 3v10a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 15 13V3a1.5 1.5 0 0 0-1.5-1.5h-11zM2 3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 .5.5v10a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V3z"/>
+                <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V5.5a.5.5 0 0 0-1 0v4.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
+              </svg>
+              Download All (.ZIP)
+            </button>
+          </div>
+        </div>
+
+        <div id="previewEmptyState" class="preview-empty-state">
+          Preview will appear here
+        </div>
+
+        <div class="preview-container">
+          <!-- Prominent 256x256 Preview -->
+          <div id="previewLargeContainer" class="preview-large-section" style="display: none;"></div>
+
+          <!-- Resolutions Grid (16x16, 24x24, 32x32, 48x48, 64x64, 128x128) -->
+          <div id="previewGrid" class="preview-grid-row" style="display: none;"></div>
+        </div>
+      </section>
+
+      <!-- 4. Conversion Toolbar -->
+      <div class="conversion-toolbar">
+        <div class="toolbar-status">
+          <span id="statusIndicator" class="status-dot status-idle"></span>
+          <span id="statusText" class="status-text">Ready</span>
+          <span id="statusDetails" class="status-details">No image selected</span>
+        </div>
+        <div class="toolbar-actions">
+          <button id="btnConvert" class="win-btn win-btn-primary" type="button" disabled>Convert to ICO</button>
+          <button id="btnDownload" class="win-btn win-btn-primary" type="button" style="display: none;">Download ICO</button>
+          <button id="btnDownloadZip" class="win-btn win-btn-default" type="button" style="display: none;">Download All (.ZIP)</button>
+          <button id="btnConvertAnother" class="win-btn win-btn-default" type="button" style="display: none;">Convert Another</button>
+        </div>
+      </div>
+
+      <!-- 5. Windows Developer Features: File Information Section -->
+      <section class="dev-info-section" aria-labelledby="headingDevInfo">
+        <div class="card-header">
+          <h2 id="headingDevInfo" class="card-title">File Information</h2>
+        </div>
+        <div class="dev-info-grid">
+          <div>
+            <div class="dev-info-col-title">Source Image</div>
+            <table class="tech-spec-table">
+              <tbody>
+                <tr>
+                  <th>Filename</th>
+                  <td id="devSrcMetaFilename">-</td>
+                </tr>
+                <tr>
+                  <th>Format</th>
+                  <td id="devSrcMetaFormat">-</td>
+                </tr>
+                <tr>
+                  <th>Dimensions</th>
+                  <td id="devSrcMetaDimensions">-</td>
+                </tr>
+                <tr>
+                  <th>Color Depth</th>
+                  <td id="devSrcMetaColorDepth">-</td>
+                </tr>
+                <tr>
+                  <th>Transparency</th>
+                  <td id="devSrcMetaTransparency">-</td>
+                </tr>
+                <tr>
+                  <th>File Size</th>
+                  <td id="devSrcMetaFileSize">-</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="outputInfoSection" style="display: none;">
+            <div class="dev-info-col-title">Output Target</div>
+            <table class="tech-spec-table">
+              <tbody>
+                <tr>
+                  <th>Format</th>
+                  <td id="outMetaFormat">ICO</td>
+                </tr>
+                <tr>
+                  <th>Icon Images</th>
+                  <td id="outMetaImagesCount">-</td>
+                </tr>
+                <tr>
+                  <th>Largest Size</th>
+                  <td id="outMetaLargestSize">-</td>
+                </tr>
+                <tr>
+                  <th>Encoding</th>
+                  <td id="outMetaEncoding">PNG Encoded Frames</td>
+                </tr>
+                <tr>
+                  <th>File Size</th>
+                  <td id="outMetaFileSize">-</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Verified Embedded Resolution Layers inside the ICO file -->
+            <div class="embedded-layers-container">
+              <div class="embedded-layers-title">Embedded ICO Layers (Verified)</div>
+              <div id="outMetaLayersList" class="embedded-layers-list">
+                <!-- Dynamically populated with each frame embedded in the ICO -->
+              </div>
+
+              <!-- Note explaining why basic image viewers only show 1 frame -->
+              <div class="win-info-callout">
+                <div class="win-info-callout-header">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+                    <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                    <text x="8" y="12" font-size="10" font-weight="bold" fill="currentColor" text-anchor="middle">i</text>
+                  </svg>
+                  Why some image viewers only show one resolution:
+                </div>
+                A Windows <code>.ico</code> file is a multi-resolution container holding multiple images in one file. Basic image viewers (like Windows Photos or web browsers) only display the first frame. However, Windows automatically extracts each resolution for its specific context (e.g. 16×16 for the taskbar, 32×32 for desktop, 256×256 for large icons).
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- About Modal Dialog -->
+    <div id="modalAbout" class="win-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dialogAboutTitle">
+      <div class="win-dialog-window">
+        <div class="dialog-titlebar">
+          <div id="dialogAboutTitle" class="dialog-title">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+              <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <text x="8" y="12" font-size="10" font-weight="bold" fill="currentColor" text-anchor="middle">i</text>
+            </svg>
+            About Windows Icon Converter
+          </div>
+          <button id="btnCloseAbout" class="dialog-close-btn" aria-label="Close">✕</button>
+        </div>
+        <div class="dialog-body">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--win-border-subtle);">
+            <img src="/src/assets/images/app_logo_1790309927944.jpg" alt="Windows Icon Converter Logo" width="44" height="44" style="border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.12); flex-shrink: 0;" referrerpolicy="no-referrer" />
+            <div>
+              <div style="font-weight: 600; font-size: 13.5px; color: var(--win-text-primary);">Windows Icon Converter</div>
+              <div style="font-size: 11.5px; color: var(--win-text-secondary);">Professional In-Browser ICO Utility for Windows Developers</div>
+            </div>
+          </div>
+          <h4>Windows Developer Utility</h4>
+          <p>
+            Windows Icon Converter produces authentic multi-resolution <code>.ico</code> files compliant with the Microsoft Windows Icon File Format specification.
+          </p>
+          <h4>Privacy & Security</h4>
+          <p>
+            All image processing, downscaling, and binary binary assembly execute <strong>100% locally</strong> inside your browser sandbox using HTML5 Canvas and typed binary arrays. No images or files are ever uploaded to any external server.
+          </p>
+          <h4>ICO Binary Structure</h4>
+          <ul>
+            <li><strong>ICONDIR</strong>: 6-byte header with count and icon signature</li>
+            <li><strong>ICONDIRENTRY</strong>: 16-byte descriptors specifying dimensions, bit depth, data offsets, and byte lengths</li>
+            <li><strong>Frames</strong>: Full 32-bit RGBA frames supporting translucent anti-aliased alpha channels</li>
+          </ul>
+        </div>
+        <div class="dialog-footer">
+          <button id="btnOkAbout" class="win-btn win-btn-default" type="button">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Help Modal Dialog -->
+    <div id="modalHelp" class="win-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dialogHelpTitle">
+      <div class="win-dialog-window">
+        <div class="dialog-titlebar">
+          <div id="dialogHelpTitle" class="dialog-title">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+              <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <text x="8" y="12" font-size="10" font-weight="bold" fill="currentColor" text-anchor="middle">?</text>
+            </svg>
+            Windows Icon Guidelines & Help
+          </div>
+          <button id="btnCloseHelp" class="dialog-close-btn" aria-label="Close">✕</button>
+        </div>
+        <div class="dialog-body">
+          <h4>Recommended Windows Resolutions</h4>
+          <ul>
+            <li><code>16×16</code>: Windows Taskbar (small icons), titlebar, context menus, list views</li>
+            <li><code>24×24</code>: Medium taskbars and 125% DPI display scaling</li>
+            <li><code>32×32</code>: Windows Desktop, File Explorer Details view, 100% DPI standard</li>
+            <li><code>48×48</code>: File Explorer Tiles view, Control Panel</li>
+            <li><code>64×64</code>: File Explorer Large icons, High-DPI 200% displays</li>
+            <li><code>128×128</code>: Windows Start Menu tiles, High-DPI 4K displays</li>
+            <li><code>256×256</code>: File Explorer Extra Large icons (PNG compressed)</li>
+          </ul>
+          <h4>Embedding in Applications</h4>
+          <p>
+            The generated <code>.ico</code> file can be directly used in:
+          </p>
+          <ul>
+            <li>Visual Studio / MSBuild C++ and C# resource files (<code>.rc</code> or <code>&lt;ApplicationIcon&gt;</code> in <code>.csproj</code>)</li>
+            <li>Electron Forge, Electron Builder, and Tauri applications</li>
+            <li>Inno Setup and NSIS Windows installer scripts</li>
+            <li>Python PyInstaller (<code>--icon=app.ico</code>) and Go / Rust binaries</li>
+          </ul>
+        </div>
+        <div class="dialog-footer">
+          <button id="btnOkHelp" class="win-btn win-btn-default" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Windows Icon Converter",
+  "description": "Professional browser-based Windows Icon (.ico) converter for software developers, designers, and creators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
