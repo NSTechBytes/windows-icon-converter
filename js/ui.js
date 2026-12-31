@@ -424,7 +424,7 @@ export class UIController {
           row.className = 'layer-item-row';
           row.innerHTML = `
             <span class="layer-item-dim">
-              <svg width="12" height="12" viewBox="0 0 16 16" fill="#0078d4">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="#58a6ff">
                 <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
               </svg>
               ${entry.width} × ${entry.height}
@@ -564,8 +564,8 @@ export class UIController {
     const icon = document.createElement('div');
     icon.className = 'banner-icon';
     icon.innerHTML = type === 'error'
-      ? '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="7" fill="#d83b01"/><text x="8" y="12" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">!</text></svg>'
-      : '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="7" fill="#107c41"/><polyline points="5 8 7 10 11 5" fill="none" stroke="#fff" stroke-width="1.8"/></svg>';
+      ? '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="7" fill="#f85149"/><text x="8" y="12" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">!</text></svg>'
+      : '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="7" fill="#3fb950"/><polyline points="5 8 7 10 11 5" fill="none" stroke="#fff" stroke-width="1.8"/></svg>';
 
     const content = document.createElement('div');
     content.className = 'banner-content';
