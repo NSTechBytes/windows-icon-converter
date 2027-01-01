@@ -2,6 +2,8 @@
 
 A browser-based Windows Icon (`.ico`) generator for software developers, designers, and creators. Convert images into multi-resolution `.ico` files 100% client-side no image data ever leaves your browser.
 
+![Windows Icon Converter Preview](.github/preview.png)
+
 ## Features
 
 - **100% Client-Side Processing**: Image decoding, resizing, and binary `.ico` assembly run locally in the browser using HTML5 Canvas and typed arrays.
@@ -57,6 +59,12 @@ A browser-based Windows Icon (`.ico`) generator for software developers, designe
 | `npm run preview` | Preview the production build locally |
 | `npm run lint` | Run `tsc --noEmit` type checking |
 | `npm run clean` | Remove `dist/` and `server.js` |
+
+## Developer Support
+
+If **Windows Icon Converter** helps your workflow, you can support ongoing development via Patreon (configured in [.github/FUNDING.yml](.github/FUNDING.yml)):
+
+- **Patreon:** [patreon.com/cw/nstechbytes](https://www.patreon.com/cw/nstechbytes)
 
 ## License
 

@@ -1148,3 +1148,66 @@ body {
   border-color: #388bfd;
   color: #ffffff;
 }
+
+/* 6. Developer Support Section */
+.dev-support-section {
+  background: var(--win-panel-bg);
+  border: 1px solid var(--win-border);
+  border-radius: var(--win-radius-md);
+  padding: 16px;
+  margin-top: 16px;
+}
+
+.dev-support-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.dev-support-info {
+  flex: 1;
+  min-width: 240px;
+}
+
+.dev-support-heading {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--win-text-primary);
+  margin-bottom: 4px;
+}
+
+.dev-support-desc {
+  font-size: 12px;
+  color: var(--win-text-secondary);
+  line-height: 1.5;
+}
+
+.dev-support-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.win-btn-sponsor {
+  background-color: var(--win-btn-bg);
+  color: var(--win-text-primary);
+  border: 1px solid var(--win-btn-border);
+  font-weight: 600;
+}
+
+.win-btn-sponsor svg {
+  color: #db61a2;
+  transition: transform 0.15s ease;
+}
+
+.win-btn-sponsor:hover {
+  background-color: var(--win-btn-hover-bg);
+  border-color: #db61a2;
+}
+
+.win-btn-sponsor:hover svg {
+  transform: scale(1.1);
+}
